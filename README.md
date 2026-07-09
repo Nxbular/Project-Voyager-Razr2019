@@ -28,10 +28,11 @@ N/A
 2. Go to **Settings** > **System** > **Developer Options** and toggle both **USB Debugging** and **OEM Unlocking** to ON.
 3. Power off the device, then hold **Power + Volume Down** to enter fastboot mode.
 4. Request your unique unlock key from Motorola's official website and execute:
+
 ```bash
 fastboot oem unlock YOUR_UNIQUE_KEY
 
-```
+```markdown
 
 *Note: This step automatically triggers a hardware safety wipe.*
 
@@ -42,7 +43,7 @@ Modern Motorola devices handle the custom operating system structure inside a lo
 ```bash
 fastboot reboot fastboot
 
-```
+```markdown
 
 🛑 **Important:** Look closely at your folding screen panel. The interface configuration must explicitly display **FASTBOOTD** in large lettering across the top before continuing. Do not skip this step, or flash sequences will fail.
 
@@ -53,7 +54,7 @@ To permanently silence the integrity verification loops that cause unofficial fi
 ```bash
 fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 
-```
+```markdown
 
 ### Step 4: Flash the Custom ROM System Image
 
@@ -62,7 +63,7 @@ Take the raw `system.img` file (either generated from your custom compilation st
 ```bash
 fastboot flash system system.img
 
-```
+```markdown
 
 *Allow the terminal configuration to finish sending and writing all individual sparse chunks sequentially until it returns a final confirmation message.*
 
@@ -73,7 +74,7 @@ Eliminate old factory Motorola encryption keys, credential states, and conflicti
 ```bash
 fastboot -w
 
-```
+```markdown
 
 ### Step 6: Boot the Custom ROM Firmware
 
@@ -82,7 +83,7 @@ Command the hardware layout to boot into your newly configured LineageOS environ
 ```bash
 fastboot reboot
 
-```
+```markdown
 
 *Please give the device roughly **1 to 5 minutes** on the initial startup animation. The internal layer requires processing time to unpack software variables, initialize hardware bindings, and scale the interface components to cleanly match the folding matrix.*
 
@@ -103,5 +104,4 @@ fastboot reboot
 * **MisterZtr** — For engineering the highly optimized open-source LineageOS custom ROM base layout utilized here.
 * **Andy Yan** — For maintaining vital source infrastructure mappings supporting independent custom development projects.
 
-```
 ```
