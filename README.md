@@ -1,4 +1,3 @@
-```markdown
 # 🚀 Open-Source LineageOS Custom ROM for Motorola Razr (2019/2020)
 
 Welcome to the open-source custom ROM repository for the **Motorola Razr (2019/2020)** (Codename: `voyager`). This project provides a clean, highly optimized deployment framework built entirely on open-source contributions and is directly **based on MisterZtr's** LineageOS source trees and configurations.
@@ -18,7 +17,32 @@ Modifying your phone's operating system firmware, unlocking the bootloader, and 
 
 ## 🏗️ How to Build & Compile Yourself
 
-N/A
+This project includes an automated build script to simplify the compilation of the LineageOS 23.2 GSI.
+
+### Prerequisites
+Before running the build script, ensure your environment meets the following requirements:
+* **Java 17:** Required for the Android build system.
+* **Repo Tool:** The Android `repo` tool must be installed and available in your PATH.
+* **Disk Space:** A significant amount of free space (100GB+) is recommended for source syncing and compilation.
+
+### Running the Build Script
+The `install.sh` script automates the entire process: syncing source, applying patches, and building the image.
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+During the execution, you will be prompted to choose:
+1. **Build Variant:** Vanilla (No Google Apps) or GAPPS (With Google Apps).
+2. **File System:** EXT4 (Recommended for Razr, Read-Write) or EROFS (Read-Only).
+3. **Action:** Full installation/sync or Resume/Recover.
+
+### Build Output
+Once the process completes successfully, the resulting system image will be located at:
+`images/LineageOS-23.2-Voyager-system.img`
+
+This image is what you will use in **Step 4** of the Installation Manual.
 
 ## 📲 Step-by-Step Installation Manual
 
@@ -32,7 +56,7 @@ N/A
 ```bash
 fastboot oem unlock YOUR_UNIQUE_KEY
 
-```markdown
+```
 
 *Note: This step automatically triggers a hardware safety wipe.*
 
@@ -43,7 +67,7 @@ Modern Motorola devices handle the custom operating system structure inside a lo
 ```bash
 fastboot reboot fastboot
 
-```markdown
+```
 
 🛑 **Important:** Look closely at your folding screen panel. The interface configuration must explicitly display **FASTBOOTD** in large lettering across the top before continuing. Do not skip this step, or flash sequences will fail.
 
@@ -54,7 +78,7 @@ To permanently silence the integrity verification loops that cause unofficial fi
 ```bash
 fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 
-```markdown
+```
 
 ### Step 4: Flash the Custom ROM System Image
 
@@ -63,7 +87,7 @@ Take the raw `system.img` file (either generated from your custom compilation st
 ```bash
 fastboot flash system system.img
 
-```markdown
+```
 
 *Allow the terminal configuration to finish sending and writing all individual sparse chunks sequentially until it returns a final confirmation message.*
 
@@ -74,7 +98,7 @@ Eliminate old factory Motorola encryption keys, credential states, and conflicti
 ```bash
 fastboot -w
 
-```markdown
+```
 
 ### Step 6: Boot the Custom ROM Firmware
 
@@ -83,7 +107,7 @@ Command the hardware layout to boot into your newly configured LineageOS environ
 ```bash
 fastboot reboot
 
-```markdown
+```
 
 *Please give the device roughly **1 to 5 minutes** on the initial startup animation. The internal layer requires processing time to unpack software variables, initialize hardware bindings, and scale the interface components to cleanly match the folding matrix.*
 
@@ -103,5 +127,3 @@ fastboot reboot
 
 * **MisterZtr** — For engineering the highly optimized open-source LineageOS custom ROM base layout utilized here.
 * **Andy Yan** — For maintaining vital source infrastructure mappings supporting independent custom development projects.
-
-```
